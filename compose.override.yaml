@@ -1,0 +1,9 @@
+services:
+  notebooks-backend:
+    networks:
+      - notes-app-net
+  notes-backend:
+    environment:
+      - NOTEBOOKS_API_URL=http://reverse-proxy/api/notebooks
+    networks:
+      - notes-app-net

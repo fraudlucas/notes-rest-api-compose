@@ -1,0 +1,21 @@
+include:
+  - path: notebooks-backend/compose.yaml
+  - path: notes-backend/compose.yaml
+
+services:
+  reverse-proxy:
+    image: nginx:1.27.0
+    ports:
+      - "5000:80"
+    depends_on:
+      - notebooks-backend
+      - notes-backend
+    volumes:
+      - type: bind
+        source: ./reverse-proxy/nginx.conf
+        target: /etc/nginx/nginx.conf
+    networks:
+      - notes-app-net
+
+networks:
+  notes-app-net:
